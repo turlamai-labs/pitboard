@@ -43,7 +43,7 @@ pitboard——汽车行业每日热点日报站（Racket 全栈 web-server，单
 
 - `pitboard/` — 单 Racket 包全部模块：`app.rkt`（servlet）/ `cli.rkt` / `fetch` 管线（`sources.rkt` 信源、`score.rkt` 热度、`store.rkt` 存储）/ `render.rkt` + `export.rkt`（静态站写出）/ `llm.rkt`（可选 LLM）/ `mcp.rkt`；`tests/` 在包内
 - `config/` — `sources.json` 信源配置（每源配额/分级/正则都在这里）
-- `site/` — 导出的静态站产物；`data/` — 每日数据（不手改）；`skill/pitboard/` — agent SKILL.md 镜像（权威在 pitboard-skill 仓库，CI 防漂移）；`assets/`、`docs/`
+- `site/` — 导出的静态站产物；`data/` — 每日数据（不手改）；`assets/`、`docs/`
 
 ## 常用命令
 
@@ -70,7 +70,6 @@ raco pitboard export --data data --out site --domain pitboard.jrtx.site
 
 - 泄漏/序列化类防线 = 输出侧扫描（对 `site/` 产物正则扫描），不是只测源码；新增出口（模板/sitemap/feed）必须进产物门禁。
 - 配置正则一律 `pregexp`（Racket 9.3 `#rx` 方言无 `\w`/`{n}`，踩过雷）。
-- `skill/pitboard/` 是镜像勿直改，权威在 turinglambdaai/pitboard-skill，CI 守卫一致性。
 - jsexpr 不收 symbol、`xexpr` 数字 0 非法等 Racket 序列化坑已踩过一轮，改 render/export 前先看 tests。
 
 ## Portfolio placement
