@@ -1,7 +1,7 @@
 #!/bin/sh
 # Relay-deploy pitboard from the operator machine (macOS) to 47.101.152.163.
 #
-# The CI `image-publish` job pushes ghcr.io/turlamai/pitboard on main pushes.
+# The CI `image-publish` job pushes ghcr.io/turlamai-labs/pitboard on main pushes.
 # The server cannot pull ghcr or Docker Hub directly (mainland network), so
 # this script copies the CI-built image through the Mac: skopeo -> tarball ->
 # scp -> docker load -> compose up -> healthz gate. Requires skopeo and ssh
@@ -11,7 +11,7 @@
 set -eu
 
 tag=${1:?usage: scripts/deploy-relay.sh <main|commit-sha>}
-image="ghcr.io/turlamai/pitboard:$tag"
+image="ghcr.io/turlamai-labs/pitboard:$tag"
 host=root@47.101.152.163
 tarball=/tmp/pitboard-deploy-image.tar
 

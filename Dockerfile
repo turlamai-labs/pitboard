@@ -6,7 +6,7 @@ FROM racket/racket:9.3
 # user scope lands in root's home, invisible to the compose runtime uid, and
 # `raco pitboard` becomes an unrecognized command.
 RUN raco pkg install --auto --no-docs --scope installation http-easy server-sent-events feed && \
-    raco pkg install --auto --no-docs --scope installation https://github.com/turlamai/commerce.git
+    raco pkg install --auto --no-docs --scope installation https://github.com/turlamai-labs/commerce.git
 
 WORKDIR /app
 COPY . .

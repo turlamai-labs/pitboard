@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-![platform](https://img.shields.io/badge/platform-Web%20%7C%20Docker%20%7C%20Self--hosted-lightgrey) ![built with](https://img.shields.io/badge/built%20with-Racket-9f1d20) [![CI](https://github.com/turlamai/pitboard/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/pitboard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![platform](https://img.shields.io/badge/platform-Web%20%7C%20Docker%20%7C%20Self--hosted-lightgrey) ![built with](https://img.shields.io/badge/built%20with-Racket-9f1d20) [![CI](https://github.com/turlamai-labs/pitboard/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/pitboard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **PITBOARD Weekly**: a paid subscription journal for the automotive
 industry. Every Saturday at 08:00, the week's events — curated,
@@ -54,13 +54,13 @@ subscribers.
 ## Quick start (self-hosting)
 
 Requires Racket 8.14+ (development uses 9.3) and the
-[commerce](https://github.com/turlamai/commerce) package (webhook
+[commerce](https://github.com/turlamai-labs/commerce) package (webhook
 signature verification).
 
 ```sh
-git clone https://github.com/turlamai/pitboard.git && cd pitboard
+git clone https://github.com/turlamai-labs/pitboard.git && cd pitboard
 raco pkg install --auto --no-docs http-easy feed server-sent-events
-raco pkg install --auto --no-docs https://github.com/turlamai/commerce.git
+raco pkg install --auto --no-docs https://github.com/turlamai-labs/commerce.git
 raco pkg install --auto --no-docs --link "$PWD"
 
 # internal raw-material intake (daily, zero tokens)
@@ -92,7 +92,7 @@ Tests: `raco test -p pitboard`.
 | `PITBOARD_SMTP_HOST/PORT/USER/PASS` | Aliyun DirectMail smtpdm (unset = mail dry-run writing `data/mail-out/`) |
 | `PITBOARD_MAIL_FROM` | sender address (must match the DirectMail sending domain) |
 
-Webhook signature verification delegates to [commerce](https://github.com/turlamai/commerce)'s
+Webhook signature verification delegates to [commerce](https://github.com/turlamai-labs/commerce)'s
 canonical Pancake implementation (RSA, official keyrings).
 
 ## GitHub Actions
