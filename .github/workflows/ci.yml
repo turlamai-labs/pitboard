@@ -71,6 +71,11 @@ jobs:
           for scope in installation user; do
             raco pkg uninstall --force --batch --no-setup --scope "$scope" pitboard 2>/dev/null || true
           done
+          for dep in http-easy server-sent-events feed commerce; do
+            for scope in installation user; do
+              raco pkg uninstall --force --batch --no-setup --scope "$scope" "$dep" 2>/dev/null || true
+            done
+          done
           raco pkg install --auto --no-docs http-easy server-sent-events feed
           raco pkg install --auto --no-docs https://github.com/turlamai-labs/commerce.git
       - name: Install package
