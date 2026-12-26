@@ -21,18 +21,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify exported-template scanner on real HTML entities
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: python3 scripts/check-exported-template-leaks.py --self-test
       - name: Set up Racket
-        uses: Bogdanp/setup-racket@v1.15
-        with:
-          version: stable
-          distribution: full
+      - name: Set up Racket
       - name: Install dependencies
         run: |
           raco pkg install --auto --no-docs http-easy server-sent-events feed
@@ -54,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify exported-template scanner on real HTML entities
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: python3 scripts/check-exported-template-leaks.py --self-test
       - name: Install dependencies
         run: |
@@ -86,7 +83,7 @@ jobs:
         run: raco make pitboard/app.rkt
 
   container-smoke:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -134,7 +131,7 @@ jobs:
   image-publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: container-smoke
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: read
