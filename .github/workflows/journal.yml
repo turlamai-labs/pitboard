@@ -29,8 +29,6 @@ jobs:
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Racket
-      - name: Set up Racket
       - name: Install dependencies
         run: |
           raco pkg install --auto --no-docs http-easy server-sent-events feed

@@ -28,8 +28,6 @@ jobs:
       - name: Verify exported-template scanner on real HTML entities
         if: runner.os == 'Linux'
         run: python3 scripts/check-exported-template-leaks.py --self-test
-      - name: Set up Racket
-      - name: Set up Racket
       - name: Install dependencies
         run: |
           raco pkg install --auto --no-docs http-easy server-sent-events feed
@@ -53,10 +51,6 @@ jobs:
       - name: Verify exported-template scanner on real HTML entities
         if: runner.os == 'Linux'
         run: python3 scripts/check-exported-template-leaks.py --self-test
-      - name: Install dependencies
-        run: |
-      # The runner reaches mirror.racket-lang.org but not download.racket-lang.org, and
-      # setup-racket needs passwordless sudo on macOS, so Racket is preinstalled on it.
       - name: Select Racket 9.3
         shell: bash
         run: echo "$HOME/tools/racket-9.3/bin" >> "$GITHUB_PATH"
