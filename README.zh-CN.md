@@ -2,7 +2,7 @@
 
 [English](README.md) · **中文**
 
-![platform](https://img.shields.io/badge/platform-Web%20%7C%20Docker%20%7C%20Self--hosted-lightgrey) ![built with](https://img.shields.io/badge/built%20with-Racket-9f1d20) [![CI](https://github.com/turlamai/pitboard/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/pitboard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![platform](https://img.shields.io/badge/platform-Web%20%7C%20Docker%20%7C%20Self--hosted-lightgrey) ![built with](https://img.shields.io/badge/built%20with-Racket-9f1d20) [![CI](https://github.com/turlamai-labs/pitboard/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/pitboard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **PITBOARD 周刊**：付费订阅的汽车行业期刊。每周六早 8 点，一周的事——筛好、写好、装订好，送进订阅者的邮箱。
 
@@ -33,12 +33,12 @@ AI 流水线做粗活，主编做把关：筛选、写作、汇编由 AI 完成�
 
 ## 快速开始（自托管）
 
-需要 Racket 8.14+（本机开发用 9.3）与 [commerce 包](https://github.com/turlamai/commerce)（webhook 验签）。
+需要 Racket 8.14+（本机开发用 9.3）与 [commerce 包](https://github.com/turlamai-labs/commerce)（webhook 验签）。
 
 ```sh
-git clone https://github.com/turlamai/pitboard.git && cd pitboard
+git clone https://github.com/turlamai-labs/pitboard.git && cd pitboard
 raco pkg install --auto --no-docs http-easy feed server-sent-events
-raco pkg install --auto --no-docs https://github.com/turlamai/commerce.git
+raco pkg install --auto --no-docs https://github.com/turlamai-labs/commerce.git
 raco pkg install --auto --no-docs --link "$PWD"
 
 # 内部原料积累（每日定时跑，零 token）
@@ -70,7 +70,7 @@ raco pitboard eval --data data --samples eval/samples.json
 | `PITBOARD_SMTP_HOST/PORT/USER/PASS` | 阿里云邮件推送 smtpdm（不设 = 邮件 dry-run 写 `data/mail-out/`） |
 | `PITBOARD_MAIL_FROM` | 发件地址（与 DirectMail 发信域名一致） |
 
-webhook 签名验证委托 [commerce](https://github.com/turlamai/commerce) 的 Pancake 正典实现（RSA，官方钥匙环）。
+webhook 签名验证委托 [commerce](https://github.com/turlamai-labs/commerce) 的 Pancake 正典实现（RSA，官方钥匙环）。
 
 ## GitHub Actions
 

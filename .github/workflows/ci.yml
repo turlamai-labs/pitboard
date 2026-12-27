@@ -21,25 +21,131 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify exported-template scanner on real HTML entities
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: python3 scripts/check-exported-template-leaks.py --self-test
       - name: Set up Racket
-        uses: Bogdanp/setup-racket@v1.15
-        with:
-          version: stable
-          distribution: full
+      - name: Set up Racket
       - name: Install dependencies
         run: |
           raco pkg install --auto --no-docs http-easy server-sent-events feed
-          raco pkg install --auto --no-docs https://github.com/turlamai/commerce.git
+          raco pkg install --auto --no-docs https://github.com/turlamai-labs/commerce.git
       - name: Install package
         run: raco pkg install --auto --no-docs --link "$(pwd)"
       - name: Run tests
         run: raco test -p pitboard
       - name: Compile the web app
         run: raco make pitboard/app.rkt
+
+
+  # Hosted macOS minutes are exhausted on the free plan. The macOS leg runs on
+  # the organization's Apple-silicon self-hosted runner, never for fork pull requests.
+  test-macos:
+    timeout-minutes: 20
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: [self-hosted, macos-vmpal]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exported-template scanner on real HTML entities
+        if: runner.os == 'Linux'
+        run: python3 scripts/check-exported-template-leaks.py --self-test
+      - name: Install dependencies
+        run: |
+      # The runner reaches mirror.racket-lang.org but not download.racket-lang.org, and
+      # setup-racket needs passwordless sudo on macOS, so Racket is preinstalled on it.
+      - name: Select Racket 9.3
+        shell: bash
+        run: echo "$HOME/tools/racket-9.3/bin" >> "$GITHUB_PATH"
+      # The runner's Racket installation persists between jobs; drop the package
+      # of an earlier run so the current sources are installed fresh.
+      - name: Remove package left by an earlier run
+        shell: bash
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" pitboard 2>/dev/null || true
+          done
+          for dep in http-easy server-sent-events feed commerce; do
+            for scope in installation user; do
+              raco pkg uninstall --force --batch --no-setup --scope "$scope" "$dep" 2>/dev/null || true
+            done
+          done
+          raco pkg install --auto --no-docs http-easy server-sent-events feed
+          raco pkg install --auto --no-docs https://github.com/turlamai-labs/commerce.git
+      - name: Install package
+        run: raco pkg install --auto --no-docs --link "$(pwd)"
+      - name: Run tests
+        run: raco test -p pitboard
+      - name: Compile the web app
+        run: raco make pitboard/app.rkt
+
+  container-smoke:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build local container (no registry or deployment)
+        run: docker build --tag pitboard-ci .
+      - name: Start isolated container and verify HTTP routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pitboard-ci -p 127.0.0.1:18090:8090 pitboard-ci
+          trap 'docker logs pitboard-ci; docker rm -f -v pitboard-ci' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18090/healthz > "$RUNNER_TEMP/pitboard-health"; then
+              break
+            fi
+            sleep 1
+          done
+          test "$(cat "$RUNNER_TEMP/pitboard-health")" = ok
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:18090/ > "$RUNNER_TEMP/pitboard-home"
+          grep -qi '<title>[^<]*PITBOARD' "$RUNNER_TEMP/pitboard-home"
+          docker exec pitboard-ci sh -c 'test -d /data && test ! -e /app/data && test ! -e /app/.git'
+      - name: Verify non-root runtime (uid 1000)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pitboard-nonroot --user 1000:1000 \
+            -e PLTUSERHOME=/tmp/pitboard-racket \
+            --tmpfs /data:uid=1000,gid=1000 \
+            -p 127.0.0.1:18091:8090 pitboard-ci
+          trap 'docker logs pitboard-nonroot; docker rm -f pitboard-nonroot' EXIT
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18091/healthz > "$RUNNER_TEMP/pitboard-health-nonroot"; then
+              break
+            fi
+            sleep 1
+          done
+          test "$(cat "$RUNNER_TEMP/pitboard-health-nonroot")" = ok
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:18091/ > "$RUNNER_TEMP/pitboard-home-nonroot"
+          grep -qi '<title>[^<]*PITBOARD' "$RUNNER_TEMP/pitboard-home-nonroot"
+          docker exec pitboard-nonroot sh -c 'touch /data/.write-test && rm /data/.write-test'
+
+  # Production images are CI-built bytes only: the deployment host never
+  # builds (its network cannot reach Docker Hub or ghcr directly; delivery
+  # goes through scripts/deploy-relay.sh on the operator machine).
+  image-publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: container-smoke
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (commit tag + rolling main tag)
+        run: |
+          docker build \
+            --tag "ghcr.io/${{ github.repository }}:${{ github.sha }}" \
+            --tag "ghcr.io/${{ github.repository }}:main" .
+      - name: Login to ghcr.io
+        run: echo "${{ github.token }}" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+      - name: Push
+        run: |
+          docker push "ghcr.io/${{ github.repository }}:${{ github.sha }}"
+          docker push "ghcr.io/${{ github.repository }}:main"

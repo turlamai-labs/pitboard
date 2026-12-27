@@ -15,15 +15,15 @@
 
 ## Commercial authorization decision
 
-Decision `2026-10-auth-1`: this remains a free content/community project. Do not add Permit commercial credentials, Commerce checkout, licensing accounts or a content paywall. Preserve source attribution, existing licenses and reader recovery/correction paths. Read the [portfolio authorization map](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md#authorization-integration-map) at each new slice and record the source/policy SHAs actually read; an updated file is not an acknowledgement by an already running agent.
+Decision `2026-12-paid-journal-1` (supersedes `2026-10-auth-1`; owner confirmed 2026-12-01 and authorized this reversal 2026-12-02): PITBOARD is the paid automotive weekly journal, rebuilt from the free daily digest. Commercial rails are authorized and implemented in-repo (`pay.rkt` / `subs.rkt` / `mail.rkt`): Commerce's Alipay Vibe Pay web collection (RSA2 page-pay, notification verification, signed trade query), subscription storage with double opt-in and magic links, and the editorial console. The offer is ¥199/year, single SKU, one-time payment with manual renewal — no auto-debit and no recurring-charge agreement. Preserve source attribution, existing licenses and reader recovery/correction/unsubscribe paths; payment stays fail-closed (an unverifiable callback grants nothing). Read the [portfolio authorization map](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md#authorization-integration-map) at each new slice and record the source/policy SHAs actually read; an updated file is not an acknowledgement by an already running agent.
 
 ## Required policy discovery at each slice
 
 Before starting the next bounded slice, refresh remote state safely and re-read
 this root AGENTS file, the repository's canonical implementation handoff, and
-the current [family delivery standard](https://github.com/turlamai/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md),
-[documentation language policy](https://github.com/turlamai/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md)
-and [portfolio decisions](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md).
+the current [family delivery standard](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md),
+[documentation language policy](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md)
+and [portfolio decisions](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md).
 Follow the corresponding Chinese links when preferred; both public user paths
 must express the same promises. Product-specific plans and technical protocol
 owners remain in their owning repositories.
@@ -43,7 +43,7 @@ pitboard——汽车行业每日热点日报站（Racket 全栈 web-server，单
 
 - `pitboard/` — 单 Racket 包全部模块：`app.rkt`（servlet）/ `cli.rkt` / `fetch` 管线（`sources.rkt` 信源、`score.rkt` 热度、`store.rkt` 存储）/ `render.rkt` + `export.rkt`（静态站写出）/ `llm.rkt`（可选 LLM）/ `mcp.rkt`；`tests/` 在包内
 - `config/` — `sources.json` 信源配置（每源配额/分级/正则都在这里）
-- `site/` — 导出的静态站产物；`data/` — 每日数据（不手改）；`skill/pitboard/` — agent SKILL.md 镜像（权威在 pitboard-skill 仓库，CI 防漂移）；`assets/`、`docs/`
+- `site/` — 导出的静态站产物；`data/` — 每日数据（不手改）；`assets/`、`docs/`
 
 ## 常用命令
 
@@ -70,16 +70,15 @@ raco pitboard export --data data --out site --domain pitboard.jrtx.site
 
 - 泄漏/序列化类防线 = 输出侧扫描（对 `site/` 产物正则扫描），不是只测源码；新增出口（模板/sitemap/feed）必须进产物门禁。
 - 配置正则一律 `pregexp`（Racket 9.3 `#rx` 方言无 `\w`/`{n}`，踩过雷）。
-- `skill/pitboard/` 是镜像勿直改，权威在 turinglambdaai/pitboard-skill，CI 守卫一致性。
 - jsexpr 不收 symbol、`xexpr` 数字 0 非法等 Racket 序列化坑已踩过一轮，改 render/export 前先看 tests。
 
 ## Portfolio placement
 
-This is a free content/community project. Prioritize source attribution, reproducible publishing, corrections and recovery. Do not inherit desktop installer, mobile-host or commercial-entitlement queues. Current family policy owns investment classification.
+PITBOARD is a hosted paid journal in the Publishing group, with an active commercialization workstream (see `2026-12-paid-journal-1` above). Prioritize source attribution, reproducible publishing, corrections and recovery alongside the paid-subscription loop. Do not inherit desktop installer or mobile-host queues. Current family policy owns investment classification.
 
 ## 产品交付与下一步（2026-10-23）
 
-- 家族[交付标准](https://github.com/turlamai/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md)与[组合策略](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md)是共用政策；本仓具体行为以 `docs/ROADMAP.md` 为准，不复制五库依赖图。
-- 当前执行入口：[产品审查 issue](https://github.com/turlamai/pitboard/issues/1)。保活优先：先明确出刊时间/源失败/更正反馈和失败发布恢复。读者 BYOK、移动端和实体扩张暂不进入执行队列。
+- 家族[交付标准](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/PRODUCT-STANDARD.md)与[组合策略](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md)是共用政策；本仓具体行为以 `docs/ROADMAP.md` 为准，不复制五库依赖图。
+- 当前执行入口：[产品审查 issue](https://github.com/turlamai-labs/pitboard/issues/1)。保活优先：先明确出刊时间/源失败/更正反馈和失败发布恢复。读者 BYOK、移动端和实体扩张暂不进入执行队列。
 - 开工先检查干净工作树与远端，以 fast-forward-only 更新并记录 SHA；共享文件一次一个写入者，保留其他 checkout 的未提交工作。
 - 每次只完成一个可验收切片，记录 owned files、依赖 pin、命令/平台/产物证据和回滚。已实现、已发布、实机验收分别陈述；不修改 requirements 或复用旧证据来制造通过。
