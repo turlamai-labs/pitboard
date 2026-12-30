@@ -3,8 +3,8 @@
 (require rackunit
          racket/set
          racket/list
-         "../score.rkt"
-         "../item.rkt")
+         "../pitboard/score.rkt"
+         "../pitboard/item.rkt")
 
 (test-case "tokenize"
   (define t (tokenize "Solid-State Battery Breakthrough 固态电池来了"))

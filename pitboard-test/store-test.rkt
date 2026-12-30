@@ -5,9 +5,9 @@
          racket/list
          racket/path
          json
-         "../store.rkt"
-         "../score.rkt"
-         "../item.rkt")
+         "../pitboard/store.rkt"
+         "../pitboard/score.rkt"
+         "../pitboard/item.rkt")
 
 (test-case "store roundtrip"
   (define dir (make-temporary-file "pitboard-store-~a" 'directory))

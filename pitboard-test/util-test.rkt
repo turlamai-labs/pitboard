@@ -2,7 +2,7 @@
 
 (require rackunit
          racket/date
-         "../util.rkt")
+         "../pitboard/util.rkt")
 
 (test-case "strip-html + entities"
   (check-equal? (strip-html "<p>A &amp; B <b>bold</b> text</p>") "A & B bold text")

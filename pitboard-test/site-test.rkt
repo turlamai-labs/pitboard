@@ -14,12 +14,12 @@
          racket/runtime-path
          net/http-easy
          json
-         "../subs.rkt"
-         "../util.rkt"
-         "../journal.rkt"
-         "../site.rkt"
-         "../mail.rkt"
-         "../app.rkt")
+         "../pitboard/subs.rkt"
+         "../pitboard/util.rkt"
+         "../pitboard/journal.rkt"
+         "../pitboard/site.rkt"
+         "../pitboard/mail.rkt"
+         "../pitboard/app.rkt")
 
 
 (define port 18477)
