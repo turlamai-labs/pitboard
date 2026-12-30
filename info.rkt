@@ -1,5 +1,7 @@
 #lang info
 
+(define name "pitboard")
+
 (define collection 'multi)
 (define version "0.1.0")
 ;; commerce is a runtime dependency: pitboard/pay.rkt requires commerce modules.
