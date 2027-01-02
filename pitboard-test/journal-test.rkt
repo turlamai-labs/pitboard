@@ -9,8 +9,8 @@
          racket/list
          racket/string
          json
-         "../store.rkt"
-         "../journal.rkt")
+         "../pitboard/store.rkt"
+         "../pitboard/journal.rkt")
 
 ;; ---- fixtures --------------------------------------------------------------
 

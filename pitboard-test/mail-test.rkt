@@ -8,7 +8,7 @@
          racket/file
          racket/string
          racket/path
-         "../mail.rkt")
+         "../pitboard/mail.rkt")
 
 (define mail-out (make-parameter (make-temporary-file "pitboard-mail-~a" 'directory)))
 

@@ -10,7 +10,7 @@
          racket/list
          racket/runtime-path
          feed
-         "../item.rkt")
+         "../pitboard/item.rkt")
 
 (define-runtime-path rss-sample.xml "rss-sample.xml")
 (define-runtime-path atom-sample.xml "atom-sample.xml")

@@ -7,8 +7,8 @@
 (require rackunit
          racket/file
          racket/string
-         "../subs.rkt"
-         "../util.rkt")
+         "../pitboard/subs.rkt"
+         "../pitboard/util.rkt")
 
 (define now (current-seconds))
 

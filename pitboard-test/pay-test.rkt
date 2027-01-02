@@ -21,9 +21,9 @@
                   alipay-binding
                   alipay-notification?)
          (only-in commerce money)
-         "../subs.rkt"
-         "../pay.rkt"
-         "../util.rkt")
+         "../pitboard/subs.rkt"
+         "../pitboard/pay.rkt"
+         "../pitboard/util.rkt")
 
 ;; ---- runtime RSA keypair ---------------------------------------------------
 

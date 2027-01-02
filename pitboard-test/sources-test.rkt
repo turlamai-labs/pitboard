@@ -4,8 +4,8 @@
          racket/date
          racket/list
          racket/string
-         "../sources.rkt"
-         "../item.rkt")
+         "../pitboard/sources.rkt"
+         "../pitboard/item.rkt")
 
 ;; json-path navigation
 (test-case "json-path"
